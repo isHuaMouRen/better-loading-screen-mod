@@ -19,6 +19,8 @@ repositories {
 	}
 }
 
+def gridiumJar = "libs/gridium-${project.gridium_version}.jar"
+
 dependencies {
 	// To change the versions see the gradle.properties file
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
@@ -27,7 +29,8 @@ dependencies {
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
-
+	// Gridium is bundled as a nested Fabric mod because it is not yet published on Modrinth.
+	implementation files(gridiumJar)
 
 	//Cloth Config API
 	implementation "me.shedaniel.cloth:cloth-config-fabric:${project.cloth_config_version}"
@@ -38,9 +41,10 @@ dependencies {
 processResources {
 	def version = project.version
 	inputs.property "version", version
+	inputs.property "gridium_version", project.gridium_version
 
 	filesMatching("fabric.mod.json") {
-		expand "version": version
+		expand "version": version, "gridium_version": project.gridium_version
 	}
 
 	from(rootProject.file("CHANGELOG.md")){
@@ -65,6 +69,10 @@ java {
 jar {
 	def projectName = project.name
 	inputs.property "projectName", projectName
+
+	from(gridiumJar) {
+		into("META-INF/jars")
+	}
 
 	from("LICENSE") {
 		rename { "${it}_$projectName"}
