@@ -11,36 +11,36 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 public final class ConfigManager {
-    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-    private static final Path ConfigPath = FabricLoader.getInstance().getConfigDir().resolve("betterloadingscreen.json");
+	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+	private static final Path ConfigPath = FabricLoader.getInstance().getConfigDir().resolve("betterloadingscreen.json");
 
-    private ConfigManager() {
-    }
+	private ConfigManager() {
+	}
 
-    public static void load() {
-        try {
-            if (Files.exists(ConfigPath)) {
-                String json = Files.readString(ConfigPath);
-                Main.config = GSON.fromJson(json, JsonConfig.class);
-                return;
-            }
-        } catch (Exception e) {
-            e.fillInStackTrace();
-        }
+	public static void load() {
+		try {
+			if (Files.exists(ConfigPath)) {
+				String json = Files.readString(ConfigPath);
+				Main.config = GSON.fromJson(json, JsonConfig.class);
+				return;
+			}
+		} catch (Exception e) {
+			Main.LOGGER.error("Failed to load config!", e);
+		}
 
-        Main.config = new JsonConfig();
-        save();
-    }
+		Main.config = new JsonConfig();
+		save();
+	}
 
-    public static void save() {
-        try {
-            Files.createDirectories(ConfigPath.getParent());
+	public static void save() {
+		try {
+			Files.createDirectories(ConfigPath.getParent());
 
-            String json = GSON.toJson(Main.config);
+			String json = GSON.toJson(Main.config);
 
-            Files.writeString(ConfigPath, json);
-        } catch (IOException e) {
-            e.fillInStackTrace();
-        }
-    }
+			Files.writeString(ConfigPath, json);
+		} catch (IOException e) {
+			Main.LOGGER.error("Failed to save config!", e);
+		}
+	}
 }
