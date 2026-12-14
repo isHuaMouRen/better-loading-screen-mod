@@ -52,7 +52,7 @@ public final class LoadingScreenRender {
     /**
      * 绘制加载动画。
      */
-    public static void renderAnimation(GuiGraphicsExtractor graphics, ScreenSize size, AnimationInfo animation, int x, int y, float scale) {
+    /*public static void renderAnimation(GuiGraphicsExtractor graphics, ScreenSize size, AnimationInfo animation, int x, int y, float scale) {
         int frameTime = (int) (Main.config.animation_frame_interval * animation.frame_interval_scale());
         int currentFrame = (int) ((System.currentTimeMillis() / frameTime) % animation.frame());
 
@@ -70,7 +70,7 @@ public final class LoadingScreenRender {
         graphics.blit(animation.resource(), 0, 0, animation.width(), animation.height(), 0.0F, 1.0F, v0, v1);
 
         graphics.pose().popMatrix();
-    }
+    }*/
 
     /**
      * 绘制 LOADING 文本。

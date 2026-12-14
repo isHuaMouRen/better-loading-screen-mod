@@ -54,7 +54,7 @@ public class ConfigScreen {
                         .setSaveConsumer(value -> config.i18n_loading_text = value)
                         .build()
         );
-        general.addEntry(
+        /*general.addEntry(
                 builder.entryBuilder()
                         .startIntField(
                                 Component.translatable("config.betterloadingscreen.animation_frame_interval"),
@@ -76,7 +76,7 @@ public class ConfigScreen {
                         .setDefaultValue(AnimationType.ANIMATION)
                         .setSaveConsumer(value -> config.animation_type = value)
                         .build()
-        );
+        );*/
 
         return builder.build();
     }

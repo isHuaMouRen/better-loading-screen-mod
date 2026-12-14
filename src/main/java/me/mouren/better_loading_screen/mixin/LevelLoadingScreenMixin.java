@@ -35,7 +35,7 @@ public class LevelLoadingScreenMixin extends Screen {
     private Rectangle rect_progress;
     private TextureRectangle rect_animation;
     private Text text_progress;
-    private AnimationInfo animation;
+    private AnimationInfo animation = Animations.ANIMATION;
 
     @Shadow
     private float smoothedProgress;
@@ -49,7 +49,6 @@ public class LevelLoadingScreenMixin extends Screen {
         rect_progress = new Rectangle(width, 5, 0xFF00FF00);
         var loadingText = Main.config.i18n_loading_text ? Component.translatable("string.betterloadingscreen.loading") : Component.literal("§lLOADING...");
 
-        animation = getAnimation();
         rect_animation = new TextureRectangle(
                 animation.resource(),
                 32,
@@ -116,7 +115,7 @@ public class LevelLoadingScreenMixin extends Screen {
         //update animation
         long frameTime = Math.max(
                 1L,
-                (long) (Main.config.animation_frame_interval * animation.frame_interval_scale())
+                (long) (40 * animation.frame_interval_scale())
         );
         int currentFrame = (int) ((System.currentTimeMillis() / frameTime) % animation.frame());
         float v0 = (float) currentFrame / animation.frame();
@@ -178,10 +177,10 @@ public class LevelLoadingScreenMixin extends Screen {
     /**
      * 获取当前配置选择的动画。
      */
-    private AnimationInfo getAnimation() {
+    /*private AnimationInfo getAnimation() {
         return switch (Main.config.animation_type) {
             case ANIMATION -> Animations.ANIMATION;
             case SPIN -> Animations.SPIN;
         };
-    }
+    }*/
 }
