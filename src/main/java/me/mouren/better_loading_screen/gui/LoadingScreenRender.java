@@ -16,16 +16,16 @@ public final class LoadingScreenRender {
     public LoadingScreenRender() {
     }
 
-    public static final int PROGRESS_BAR_COLOR = 0xFF00FF00;
+    /*public static final int PROGRESS_BAR_COLOR = 0xFF00FF00;
     public static final Component DEFAULT_LOADING_TEXT = Component.literal("§lLOADING...");
-
+*/
 
     /**
      * 绘制渐变背景
      *
      * @param height 背景的高度，从底部算起
      */
-    public static void renderBackground(GuiGraphicsExtractor graphics, ScreenSize size, int height) {
+    /*public static void renderBackground(GuiGraphicsExtractor graphics, ScreenSize size, int height) {
         graphics.fillGradient(
                 0,
                 size.height - height,
@@ -34,20 +34,20 @@ public final class LoadingScreenRender {
                 0x00000000,
                 0x80000000
         );
-    }
+    }*/
 
     /**
      * 绘制进度条
      *
      * @param progress 进度(0~1)
      */
-    public static void renderProgressBar(GuiGraphicsExtractor graphics, ScreenSize size, float progress, int top) {
+    /*public static void renderProgressBar(GuiGraphicsExtractor graphics, ScreenSize size, float progress, int top) {
         int progressBarRight = Mth.clamp((int) (progress * size.width), 0, size.width);
 
         if (progressBarRight <= 0) return;
 
         graphics.fill(0, top, progressBarRight, size.height, PROGRESS_BAR_COLOR);
-    }
+    }*/
 
     /**
      * 绘制加载动画。
@@ -75,7 +75,7 @@ public final class LoadingScreenRender {
     /**
      * 绘制 LOADING 文本。
      */
-    public static void renderText(GuiGraphicsExtractor graphics, ScreenSize size, Font font, Component text, float scale,int x, int y) {
+    /*public static void renderText(GuiGraphicsExtractor graphics, ScreenSize size, Font font, Component text, float scale,int x, int y) {
         graphics.pose().pushMatrix();
         graphics.pose().translate(x, y);
         graphics.pose().scale(scale, scale);
@@ -83,12 +83,12 @@ public final class LoadingScreenRender {
         graphics.text(font, text, 0, 0, 0xFFFFFFFF, true);
 
         graphics.pose().popMatrix();
-    }
+    }*/
 
     /**
      * 绘制百分比。
      */
-    public static void renderPercentText(GuiGraphicsExtractor graphics, ScreenSize size, float progress, Font font, int x, int y) {
+    /*public static void renderPercentText(GuiGraphicsExtractor graphics, ScreenSize size, float progress, Font font, int x, int y) {
         var percentText = String.format("%.2f%%", progress * 100.0F);
 
         int textWidth = font.width(percentText);
@@ -97,12 +97,12 @@ public final class LoadingScreenRender {
         int percentY = y + 18;
 
         graphics.text(font, percentText, percentX, percentY, 0xFFFFFFFF, true);
-    }
+    }*/
 
     /**
      * 绘制 Minecraft Logo。
      */
-    public static void renderMinecraftLogo(GuiGraphicsExtractor graphics, ScreenSize size) {
+    /*public static void renderMinecraftLogo(GuiGraphicsExtractor graphics, ScreenSize size) {
         int logoWidth = 256;
         int logoHeight = 64;
 
@@ -110,12 +110,12 @@ public final class LoadingScreenRender {
         int logoY = 25;
 
         graphics.blit(Identifier.withDefaultNamespace("textures/gui/title/minecraft.png"), logoX, logoY, logoX + logoWidth, logoY + logoHeight, 0.0F, 1.0F, 0.0F, 1.0F);
-    }
+    }*/
 
     /**
      * 绘制原版加载动画
      */
-    public static void renderVanillaAnimation(GuiGraphicsExtractor graphics, LevelLoadTracker loadTracker, int y) {
+    /*public static void renderVanillaAnimation(GuiGraphicsExtractor graphics, LevelLoadTracker loadTracker, int y) {
         var statusView = loadTracker.statusView();
 
         if (statusView == null) return;
@@ -130,5 +130,5 @@ public final class LoadingScreenRender {
         int yCenter = y - totalWidth / 2 - 5;
 
         LevelLoadingScreen.extractChunksForRendering(graphics, xCenter, yCenter, size, margin, statusView);
-    }
+    }*/
 }

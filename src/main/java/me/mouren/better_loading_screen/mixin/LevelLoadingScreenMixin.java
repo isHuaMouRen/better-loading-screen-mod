@@ -10,6 +10,7 @@ import me.hua.gridium.core.Thickness;
 import me.hua.gridium.core.VerticalAlignment;
 import me.hua.gridium.layout.Grid;
 import me.mouren.better_loading_screen.Main;
+import me.mouren.better_loading_screen.gui.LoadingScreenRender;
 import me.mouren.better_loading_screen.models.ScreenSize;
 import me.mouren.better_loading_screen.models.animation.AnimationInfo;
 import me.mouren.better_loading_screen.models.animation.Animations;
@@ -18,6 +19,7 @@ import net.minecraft.client.gui.screens.LevelLoadingScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.multiplayer.LevelLoadTracker;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -35,6 +37,8 @@ public class LevelLoadingScreenMixin extends Screen {
     private Rectangle rect_progress;
     private TextureRectangle rect_animation;
     private Text text_progress;
+    private TextureRectangle rect_minecraft_logo;
+
     private AnimationInfo animation = Animations.ANIMATION;
 
     @Shadow
@@ -59,6 +63,9 @@ public class LevelLoadingScreenMixin extends Screen {
                 1.0F / animation.frame()
         );
         text_progress = new Text(font, Component.literal(String.format("%.2f%%", smoothedProgress * 100.0F)), 0xFFFFFFFF, true);
+
+        rect_minecraft_logo = new TextureRectangle(Identifier.withDefaultNamespace("textures/gui/title/minecraft.png"), 256, 64, 0, 1, 0, 1);
+        rect_minecraft_logo.setVisible(Main.config.draw_minecraft_logo);
 
         grid
                 //Background
@@ -89,6 +96,14 @@ public class LevelLoadingScreenMixin extends Screen {
                         .setHorizontalAlignment(HorizontalAlignment.RIGHT)
                         .setVerticalAlignment(VerticalAlignment.BOTTOM)
                         .setMargin(new Thickness(0, 0, 10 + 32 + 10, 10))
+                )
+
+
+                //Minecraft logo
+                .add(rect_minecraft_logo
+                        .setHorizontalAlignment(HorizontalAlignment.CENTER)
+                        .setVerticalAlignment(VerticalAlignment.TOP)
+                        .setMargin(new Thickness(25))
                 )
         ;
 
@@ -121,7 +136,6 @@ public class LevelLoadingScreenMixin extends Screen {
         float v0 = (float) currentFrame / animation.frame();
         float v1 = (float) (currentFrame + 1) / animation.frame();
         rect_animation.setUvRegion(new TextureRectangle.UvRegion(0.0F, 1.0F, v0, v1));
-
 
         //DRAW
         grid.draw(graphics, mouseX, mouseY, partialTick);
