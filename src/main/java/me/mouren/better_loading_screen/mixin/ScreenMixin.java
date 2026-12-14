@@ -1,53 +1,105 @@
 package me.mouren.better_loading_screen.mixin;
 
-import me.mouren.better_loading_screen.Main;
-import me.mouren.better_loading_screen.gui.LoadingScreenRender;
-import me.mouren.better_loading_screen.models.ScreenSize;
+import me.hua.gridium.controls.Text;
+import me.hua.gridium.controls.TextureRectangle;
+import me.hua.gridium.core.HorizontalAlignment;
+import me.hua.gridium.core.Thickness;
+import me.hua.gridium.core.VerticalAlignment;
+import me.hua.gridium.layout.Grid;
+import me.mouren.better_loading_screen.models.animation.AnimationInfo;
 import me.mouren.better_loading_screen.models.animation.Animations;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.GenericMessageScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Screen.class)
 public abstract class ScreenMixin {
-	@Inject(method = "extractRenderState", at = @At("HEAD"), cancellable = true)
-	private void onExtractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
+	@Unique
+	private Grid betterLoadingScreen$grid;
+	@Unique
+	private TextureRectangle betterLoadingScreen$animationControl;
+	@Unique
+	private AnimationInfo betterLoadingScreen$animationInfo;
+
+	@Inject(method = "init", at = @At("TAIL"))
+	private void betterLoadingScreen$onInit(CallbackInfo ci) {
 		Screen screen = (Screen) (Object) this;
-		if (!(screen instanceof GenericMessageScreen generic))
+		if (!betterLoadingScreen$isSavingScreen(screen)) {
 			return;
-		if (!generic.getTitle().equals(Component.translatable("menu.savingLevel")))
+		}
+
+		betterLoadingScreen$animationInfo = Animations.ANIMATION;
+		betterLoadingScreen$animationControl = new TextureRectangle(
+				betterLoadingScreen$animationInfo.resource(),
+				32,
+				32,
+				0.0F,
+				1.0F,
+				0.0F,
+				1.0F / betterLoadingScreen$animationInfo.frame()
+		);
+
+		betterLoadingScreen$grid = new Grid()
+				.add(betterLoadingScreen$animationControl
+						.setHorizontalAlignment(HorizontalAlignment.CENTER)
+						.setVerticalAlignment(VerticalAlignment.CENTER)
+				)
+				.add(new Text(
+						screen.getFont(),
+						Component.literal("§l").append(Component.translatable("menu.savingLevel")),
+						0xFFFFFFFF,
+						true
+				)
+						.setHorizontalAlignment(HorizontalAlignment.CENTER)
+						.setVerticalAlignment(VerticalAlignment.CENTER)
+						.setMargin(new Thickness(
+								0,
+								32 + 2 * 10 + screen.getFont().lineHeight,
+								0,
+								0
+						))
+				);
+	}
+
+	@Inject(method = "extractRenderState", at = @At("HEAD"), cancellable = true)
+	private void betterLoadingScreen$onExtractRenderState(
+			GuiGraphicsExtractor graphics,
+			int mouseX,
+			int mouseY,
+			float partialTick,
+			CallbackInfo ci
+	) {
+		Screen screen = (Screen) (Object) this;
+		if (!betterLoadingScreen$isSavingScreen(screen) || betterLoadingScreen$grid == null) {
 			return;
+		}
 
-        /*var screenSize = new ScreenSize(screen.width, screen.height);
+		long frameTime = Math.max(
+				1L,
+				(long) (40 * betterLoadingScreen$animationInfo.frame_interval_scale())
+		);
+		int currentFrame = (int) (
+				(System.currentTimeMillis() / frameTime) % betterLoadingScreen$animationInfo.frame()
+		);
+		float v0 = (float) currentFrame / betterLoadingScreen$animationInfo.frame();
+		float v1 = (float) (currentFrame + 1) / betterLoadingScreen$animationInfo.frame();
+		betterLoadingScreen$animationControl.setUvRegion(
+				new TextureRectangle.UvRegion(0.0F, 1.0F, v0, v1)
+		);
 
-
-        var animation = Animations.ANIMATION;
-        LoadingScreenRender.renderAnimation(
-                graphics,
-                screenSize,
-                Animations.ANIMATION,
-                screen.width / 2 - animation.width() * 5 / 2,
-                screen.height / 2 - animation.height() * 5 / 2,
-                5
-        );
-        var savingText = Component.literal("§l").append(Component.translatable("menu.savingLevel"));
-        LoadingScreenRender.renderText(
-                graphics,
-                screenSize,
-                screen.getFont(),
-                savingText,
-                1,
-                screen.width / 2 - screen.getFont().width(savingText) / 2,
-                screen.height / 2 + animation.height() / 2 + 30
-        );*/
-
-
+		betterLoadingScreen$grid.draw(graphics, mouseX, mouseY, partialTick);
 		ci.cancel();
+	}
+
+	@Unique
+	private boolean betterLoadingScreen$isSavingScreen(Screen screen) {
+		return screen instanceof GenericMessageScreen generic
+				&& generic.getTitle().equals(Component.translatable("menu.savingLevel"));
 	}
 }
