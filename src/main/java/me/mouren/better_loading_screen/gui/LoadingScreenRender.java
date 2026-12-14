@@ -11,6 +11,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 
+@Deprecated
 public final class LoadingScreenRender {
     public LoadingScreenRender() {
     }

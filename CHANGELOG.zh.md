@@ -4,6 +4,7 @@
 
 ### 更新
 
+* 使用 **Gridium** 重新布局页面，使布局更加清晰
 * 升级 Fabric Loader 要求至 `0.20.1`
 * 内嵌 Gridium 进入jar归档
 
