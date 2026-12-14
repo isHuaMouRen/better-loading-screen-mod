@@ -46,7 +46,7 @@ public class LevelLoadingScreenMixin extends Screen {
     protected void init() {
         grid = new Grid();
 
-        rect_progress = new Rectangle(width, 5, 0xFF00FF00);
+        rect_progress = new Rectangle(width, 2, 0xFF00FF00);
         var loadingText = Main.config.i18n_loading_text ? Component.translatable("string.betterloadingscreen.loading") : Component.literal("§lLOADING...");
 
         rect_animation = new TextureRectangle(
@@ -69,7 +69,7 @@ public class LevelLoadingScreenMixin extends Screen {
                 //LOADING text
                 .add(new Text(font, loadingText, 0xFFFFFFFF, true)
                         .setVerticalAlignment(VerticalAlignment.BOTTOM)
-                        .setMargin(new Thickness(5, 0, 0, 5 + 5))
+                        .setMargin(new Thickness(10))
                         .setRenderTransformOrigin(0, 1)
                         .setRenderTransform(new RenderTransform(1, 1, 3, 3, 0))
                 )
@@ -82,13 +82,13 @@ public class LevelLoadingScreenMixin extends Screen {
                 .add(rect_animation
                         .setHorizontalAlignment(HorizontalAlignment.RIGHT)
                         .setVerticalAlignment(VerticalAlignment.BOTTOM)
-                        .setMargin(new Thickness(0, 0, 5, 5 + 5))
+                        .setMargin(new Thickness(10))
                 )
                 //Progress text
                 .add(text_progress
                         .setHorizontalAlignment(HorizontalAlignment.RIGHT)
                         .setVerticalAlignment(VerticalAlignment.BOTTOM)
-                        .setMargin(new Thickness(0, 0, 5 + 32 + 5, 5 + 5))
+                        .setMargin(new Thickness(0, 0, 10 + 32 + 10, 10))
                 )
         ;
 

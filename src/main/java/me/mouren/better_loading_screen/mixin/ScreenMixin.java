@@ -24,7 +24,7 @@ public abstract class ScreenMixin {
         if (!generic.getTitle().equals(Component.translatable("menu.savingLevel")))
             return;
 
-        var screenSize = new ScreenSize(screen.width, screen.height);
+        /*var screenSize = new ScreenSize(screen.width, screen.height);
 
 
         var animation = Animations.ANIMATION;
@@ -45,7 +45,7 @@ public abstract class ScreenMixin {
                 1,
                 screen.width / 2 - screen.getFont().width(savingText) / 2,
                 screen.height / 2 + animation.height() / 2 + 30
-        );
+        );*/
 
 
         ci.cancel();
