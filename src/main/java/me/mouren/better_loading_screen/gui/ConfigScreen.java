@@ -9,29 +9,29 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
 public class ConfigScreen {
-    public static Screen create(Screen parent) {
-        JsonConfig config = Main.config;
+	public static Screen create(Screen parent) {
+		JsonConfig config = Main.config;
 
-        ConfigBuilder builder = ConfigBuilder.create()
-                .setParentScreen(parent)
-                .setTitle(Component.translatable("string.betterloadingscreen.modname"))
-                .setSavingRunnable(ConfigManager::save);
+		ConfigBuilder builder = ConfigBuilder.create()
+				.setParentScreen(parent)
+				.setTitle(Component.translatable("string.betterloadingscreen.modname"))
+				.setSavingRunnable(ConfigManager::save);
 
-        var general = builder.getOrCreateCategory(
-                Component.translatable("string.betterloadingscreen.general")
-        );
+		var general = builder.getOrCreateCategory(
+				Component.translatable("string.betterloadingscreen.general")
+		);
 
-        general.addEntry(
-                builder.entryBuilder()
-                        .startBooleanToggle(
-                                Component.translatable("config.betterloadingscreen.draw_minecraft_logo"),
-                                config.draw_minecraft_logo
-                        )
-                        .setTooltip(Component.translatable("config.betterloadingscreen.draw_minecraft_logo.tooltip"))
-                        .setDefaultValue(false)
-                        .setSaveConsumer(value -> config.draw_minecraft_logo = value)
-                        .build()
-        );
+		general.addEntry(
+				builder.entryBuilder()
+						.startBooleanToggle(
+								Component.translatable("config.betterloadingscreen.draw_minecraft_logo"),
+								config.draw_minecraft_logo
+						)
+						.setTooltip(Component.translatable("config.betterloadingscreen.draw_minecraft_logo.tooltip"))
+						.setDefaultValue(false)
+						.setSaveConsumer(value -> config.draw_minecraft_logo = value)
+						.build()
+		);
         /*general.addEntry(
                 builder.entryBuilder()
                         .startBooleanToggle(
@@ -43,17 +43,17 @@ public class ConfigScreen {
                         .setSaveConsumer(value -> config.draw_vanilla_chunks = value)
                         .build()
         );*/
-        general.addEntry(
-                builder.entryBuilder()
-                        .startBooleanToggle(
-                                Component.translatable("config.betterloadingscreen.i18n_loading_text"),
-                                config.i18n_loading_text
-                        )
-                        .setTooltip(Component.translatable("config.betterloadingscreen.i18n_loading_text.tooltip"))
-                        .setDefaultValue(false)
-                        .setSaveConsumer(value -> config.i18n_loading_text = value)
-                        .build()
-        );
+		general.addEntry(
+				builder.entryBuilder()
+						.startBooleanToggle(
+								Component.translatable("config.betterloadingscreen.i18n_loading_text"),
+								config.i18n_loading_text
+						)
+						.setTooltip(Component.translatable("config.betterloadingscreen.i18n_loading_text.tooltip"))
+						.setDefaultValue(false)
+						.setSaveConsumer(value -> config.i18n_loading_text = value)
+						.build()
+		);
         /*general.addEntry(
                 builder.entryBuilder()
                         .startIntField(
@@ -78,6 +78,6 @@ public class ConfigScreen {
                         .build()
         );*/
 
-        return builder.build();
-    }
+		return builder.build();
+	}
 }

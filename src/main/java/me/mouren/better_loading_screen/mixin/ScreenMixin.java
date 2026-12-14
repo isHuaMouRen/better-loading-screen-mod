@@ -16,13 +16,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Screen.class)
 public abstract class ScreenMixin {
-    @Inject(method = "extractRenderState", at = @At("HEAD"), cancellable = true)
-    private void onExtractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
-        Screen screen = (Screen) (Object) this;
-        if (!(screen instanceof GenericMessageScreen generic))
-            return;
-        if (!generic.getTitle().equals(Component.translatable("menu.savingLevel")))
-            return;
+	@Inject(method = "extractRenderState", at = @At("HEAD"), cancellable = true)
+	private void onExtractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
+		Screen screen = (Screen) (Object) this;
+		if (!(screen instanceof GenericMessageScreen generic))
+			return;
+		if (!generic.getTitle().equals(Component.translatable("menu.savingLevel")))
+			return;
 
         /*var screenSize = new ScreenSize(screen.width, screen.height);
 
@@ -48,6 +48,6 @@ public abstract class ScreenMixin {
         );*/
 
 
-        ci.cancel();
-    }
+		ci.cancel();
+	}
 }
