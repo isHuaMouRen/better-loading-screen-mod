@@ -21,32 +21,32 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(Screen.class)
 public abstract class ScreenMixin {
 	@Unique
-	private Grid betterLoadingScreen$grid;
+	private Grid grid;
 	@Unique
-	private TextureRectangle betterLoadingScreen$animationControl;
+	private TextureRectangle animationControl;
 	@Unique
-	private AnimationInfo betterLoadingScreen$animationInfo;
+	private AnimationInfo animationInfo;
 
 	@Inject(method = "init", at = @At("TAIL"))
-	private void betterLoadingScreen$onInit(CallbackInfo ci) {
+	private void onInit(CallbackInfo ci) {
 		Screen screen = (Screen) (Object) this;
-		if (!betterLoadingScreen$isSavingScreen(screen)) {
+		if (!isSavingScreen(screen)) {
 			return;
 		}
 
-		betterLoadingScreen$animationInfo = Animations.ANIMATION;
-		betterLoadingScreen$animationControl = new TextureRectangle(
-				betterLoadingScreen$animationInfo.resource(),
+		animationInfo = Animations.ANIMATION;
+		animationControl = new TextureRectangle(
+				animationInfo.resource(),
 				32,
 				32,
 				0.0F,
 				1.0F,
 				0.0F,
-				1.0F / betterLoadingScreen$animationInfo.frame()
+				1.0F / animationInfo.frame()
 		);
 
-		betterLoadingScreen$grid = new Grid()
-				.add(betterLoadingScreen$animationControl
+		grid = new Grid()
+				.add(animationControl
 						.setHorizontalAlignment(HorizontalAlignment.CENTER)
 						.setVerticalAlignment(VerticalAlignment.CENTER)
 				)
@@ -68,7 +68,7 @@ public abstract class ScreenMixin {
 	}
 
 	@Inject(method = "extractRenderState", at = @At("HEAD"), cancellable = true)
-	private void betterLoadingScreen$onExtractRenderState(
+	private void onExtractRenderState(
 			GuiGraphicsExtractor graphics,
 			int mouseX,
 			int mouseY,
@@ -76,29 +76,29 @@ public abstract class ScreenMixin {
 			CallbackInfo ci
 	) {
 		Screen screen = (Screen) (Object) this;
-		if (!betterLoadingScreen$isSavingScreen(screen) || betterLoadingScreen$grid == null) {
+		if (!isSavingScreen(screen) || grid == null) {
 			return;
 		}
 
 		long frameTime = Math.max(
 				1L,
-				(long) (40 * betterLoadingScreen$animationInfo.frame_interval_scale())
+				(long) (40 * animationInfo.frame_interval_scale())
 		);
 		int currentFrame = (int) (
-				(System.currentTimeMillis() / frameTime) % betterLoadingScreen$animationInfo.frame()
+				(System.currentTimeMillis() / frameTime) % animationInfo.frame()
 		);
-		float v0 = (float) currentFrame / betterLoadingScreen$animationInfo.frame();
-		float v1 = (float) (currentFrame + 1) / betterLoadingScreen$animationInfo.frame();
-		betterLoadingScreen$animationControl.setUvRegion(
+		float v0 = (float) currentFrame / animationInfo.frame();
+		float v1 = (float) (currentFrame + 1) / animationInfo.frame();
+		animationControl.setUvRegion(
 				new TextureRectangle.UvRegion(0.0F, 1.0F, v0, v1)
 		);
 
-		betterLoadingScreen$grid.draw(graphics, mouseX, mouseY, partialTick);
+		grid.draw(graphics, mouseX, mouseY, partialTick);
 		ci.cancel();
 	}
 
 	@Unique
-	private boolean betterLoadingScreen$isSavingScreen(Screen screen) {
+	private boolean isSavingScreen(Screen screen) {
 		return screen instanceof GenericMessageScreen generic
 				&& generic.getTitle().equals(Component.translatable("menu.savingLevel"));
 	}
