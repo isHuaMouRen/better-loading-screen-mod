@@ -1,7 +1,5 @@
 package me.mouren.better_loading_screen.models;
 
-import me.mouren.better_loading_screen.models.animation.AnimationType;
-
 public class JsonConfig {
 	public boolean draw_minecraft_logo = false;
 	//public boolean draw_vanilla_chunks = false;

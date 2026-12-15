@@ -10,8 +10,6 @@ import me.hua.gridium.core.Thickness;
 import me.hua.gridium.core.VerticalAlignment;
 import me.hua.gridium.layout.Grid;
 import me.mouren.better_loading_screen.Main;
-import me.mouren.better_loading_screen.gui.LoadingScreenRender;
-import me.mouren.better_loading_screen.models.ScreenSize;
 import me.mouren.better_loading_screen.models.animation.AnimationInfo;
 import me.mouren.better_loading_screen.models.animation.Animations;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
