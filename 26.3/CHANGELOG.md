@@ -1,5 +1,9 @@
 # Change log
 
+## 1.5.0+26.3
+
+* Project structure completely refactored to support the synchronization of multiple versions.
+
 ## 1.4.4+26.3
 
 ### Updates
