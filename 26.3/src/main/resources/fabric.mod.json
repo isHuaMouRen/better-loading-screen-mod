@@ -1,0 +1,42 @@
+{
+	"schemaVersion": 1,
+	"id": "betterloadingscreen",
+	"version": "${version}",
+	"name": "Better loading screen",
+	"description": "Enjoy a more beautiful loading screen when you load world!",
+	"authors": [
+		"HuaMouRen"
+	],
+	"contact": {
+		"homepage": "https://modrinth.com/mod/better-loading-screen-mod",
+		"sources": "https://github.com/isHuaMouRen/better-loading-screen-mod",
+		"issues": "https://github.com/isHuaMouRen/better-loading-screen-mod/issues"
+	},
+	"license": "GPL-v3",
+	"icon": "assets/betterloadingscreen/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"me.mouren.better_loading_screen.Main"
+		],
+		"modmenu": [
+			"me.mouren.better_loading_screen.ModMenuIntegration"
+		]
+	},
+	"mixins": [
+		"betterloadingscreen.mixins.json"
+	],
+	"jars": [
+		{
+			"file": "META-INF/jars/gridium-${gridium_version}.jar"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*",
+		"cloth-config": ">=${cloth_config_version}",
+		"gridium": ">=${gridium_version}"
+	}
+}

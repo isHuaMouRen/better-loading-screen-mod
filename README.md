@@ -12,6 +12,9 @@ _(Features an elegant "LOADING" text prompt, a real-time progress percentage, an
 
 Furthermore, this enhanced interface also seamlessly supports loading processes when transitioning between dimensions (such as entering the Nether or the End), ensuring a consistent and fluid visual experience throughout.
 
+This repository is organized by Minecraft version. The current version lives in `26.3/`.
+Run `./gradlew build` from the repository root to build all configured versions.
+
 ## Dependencies
 
 * **Required Dependencies**
