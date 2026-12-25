@@ -12,4 +12,4 @@ pluginManagement {
 // Should match your modid
 rootProject.name = 'betterloadingscreen'
 
-include '26.3'
+include '26.3', '26.4'

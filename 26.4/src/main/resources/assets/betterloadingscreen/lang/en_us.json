@@ -1,0 +1,12 @@
+{
+  "config.betterloadingscreen.draw_minecraft_logo": "Draw Minecraft logo",
+  "config.betterloadingscreen.draw_minecraft_logo.tooltip": "Draw a Minecraft logo at the top of the screen",
+
+  "config.betterloadingscreen.i18n_loading_text": "Localize loading text",
+  "config.betterloadingscreen.i18n_loading_text.tooltip": "Localize \"LOADING...\". For example, display \"LOADING...\" in English and \"加载中...\" in Chinese.",
+
+  "string.betterloadingscreen.modname": "Better loading screen",
+  "string.betterloadingscreen.general": "General",
+  "string.betterloadingscreen.loading": "§lLOADING..."
+
+}

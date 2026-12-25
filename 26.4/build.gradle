@@ -1,0 +1,88 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version_26_4}"
+	id 'maven-publish'
+}
+
+def projectName = rootProject.name
+def gridiumJar = file("libs/gridium-${gridium_version_26_4}.jar")
+
+group = rootProject.group
+version = "${version_26_4}+26.4"
+
+base {
+	archivesName = rootProject.name
+}
+
+repositories {
+	maven {
+		name = "Shedaniel"
+		url = "https://maven.shedaniel.me/"
+	}
+	maven {
+		name = "TerraformersMC"
+		url = "https://maven.terraformersmc.com/"
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:26.4"
+	implementation "net.fabricmc:fabric-loader:${loader_version_26_4}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version_26_4}"
+	implementation files(gridiumJar)
+	implementation "me.shedaniel.cloth:cloth-config-fabric:${cloth_config_version_26_4}"
+	implementation "com.terraformersmc:modmenu:${mod_menu_version_26_4}"
+}
+
+processResources {
+	def modVersion = project.version
+	def gridiumVersion = "${gridium_version_26_4}";
+	def clothConfigVersion = "${cloth_config_version_26_4}";
+	def modMenuVersion = "${mod_menu_version_26_4}";
+
+	inputs.property "version", modVersion
+	inputs.property "gridium_version", gridiumVersion
+	inputs.property "cloth_config_version", clothConfigVersion
+	inputs.property "mod_menu_version", modMenuVersion
+
+	filesMatching("fabric.mod.json") {
+		expand(
+			"version": modVersion,
+			"gridium_version": gridiumVersion,
+			"cloth_config_version": clothConfigVersion,
+			"mod_menu_version": modMenuVersion
+		)
+	}
+
+	from(rootProject.file("CHANGELOG.md")) {
+		into("")
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.release = 25
+}
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+	from(gridiumJar) {
+		into("META-INF/jars")
+	}
+
+	from(rootProject.file("LICENSE.md")) {
+		rename { "LICENSE" }
+	}
+}
+
+publishing {
+	publications {
+		create("mavenJava", MavenPublication) {
+			artifactId = rootProject.name
+			from components.java
+		}
+	}
+}
