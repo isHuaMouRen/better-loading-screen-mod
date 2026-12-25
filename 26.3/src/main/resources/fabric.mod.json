@@ -38,5 +38,8 @@
 		"fabric-api": "*",
 		"cloth-config": ">=${cloth_config_version}",
 		"gridium": ">=${gridium_version}"
+	},
+	"suggests": {
+		"modmenu": ">=${mod_menu_version}"
 	}
 }

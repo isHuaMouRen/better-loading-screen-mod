@@ -37,15 +37,19 @@ processResources {
 	def modVersion = project.version
 	def gridiumVersion = "${gridium_version_26_3}";
 	def clothConfigVersion = "${cloth_config_version_26_3}";
+	def modMenuVersion = "${mod_menu_version_26_3}";
+
 	inputs.property "version", modVersion
 	inputs.property "gridium_version", gridiumVersion
 	inputs.property "cloth_config_version", clothConfigVersion
+	inputs.property "mod_menu_version", modMenuVersion
 
 	filesMatching("fabric.mod.json") {
 		expand(
 			"version": modVersion,
 			"gridium_version": gridiumVersion,
-			"cloth_config_version": clothConfigVersion
+			"cloth_config_version": clothConfigVersion,
+			"mod_menu_version": modMenuVersion
 		)
 	}
 
