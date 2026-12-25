@@ -70,9 +70,6 @@ public abstract class ScreenMixin {
 	@Inject(method = "extractRenderState", at = @At("HEAD"), cancellable = true)
 	private void onExtractRenderState(
 			GuiGraphicsExtractor graphics,
-			int mouseX,
-			int mouseY,
-			float partialTick,
 			CallbackInfo ci
 	) {
 		Screen screen = (Screen) (Object) this;
@@ -93,7 +90,7 @@ public abstract class ScreenMixin {
 				new TextureRectangle.UvRegion(0.0F, 1.0F, v0, v1)
 		);
 
-		grid.draw(graphics, mouseX, mouseY, partialTick);
+		grid.draw(graphics, graphics.mouseX(), graphics.mouseY(), graphics.partialTicks());
 		ci.cancel();
 	}
 

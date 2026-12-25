@@ -18,7 +18,6 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.multiplayer.LevelLoadTracker;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -109,13 +108,13 @@ public class LevelLoadingScreenMixin extends Screen {
 	}
 
 	@Inject(method = "extractRenderState", at = @At("HEAD"), cancellable = true)
-	private void onExtractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
+	private void onExtractRenderState(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		// 取消原版渲染
 		ci.cancel();
 
 		if (smoothedProgress > 0.0F) {
 			//update progressbar
-			rect_progress.setWidth(Mth.clamp((int) (width * smoothedProgress), 0, width))
+			rect_progress.setWidth(Math.max(0, Math.min((int) (width * smoothedProgress), width)))
 					.setVisible(true);
 			//update progress text
 			text_progress.setComponent(Component.literal(String.format("%.2f%%", smoothedProgress * 100.0F)))
@@ -136,6 +135,6 @@ public class LevelLoadingScreenMixin extends Screen {
 		rect_animation.setUvRegion(new TextureRectangle.UvRegion(0.0F, 1.0F, v0, v1));
 
 		//DRAW
-		grid.draw(graphics, mouseX, mouseY, partialTick);
+		grid.draw(graphics, graphics.mouseX(), graphics.mouseY(), graphics.partialTicks());
 	}
 }
